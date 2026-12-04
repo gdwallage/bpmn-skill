@@ -1,10 +1,20 @@
-# BPMN skill: guide
+# BPMN 2.0.2 Process Modelling, Validation & Layout Skill
 
-Version 1.1 · targets OMG BPMN 2.0.2 (formal/2013-12-09) · works offline · portable Agent Skill (`SKILL.md` format)
+> **Author & Owner:** Gary Wallage · **Licence:** Proprietary — All Rights Reserved ([`LICENSE`](LICENSE)). Viewing and evaluation only; licensed use by Gary Wallage only.
+
+Version 1.1 · targets OMG BPMN 2.0.2 (`formal/2013-12-09`) · works offline · portable Agent Skill (`SKILL.md` format)
 
 This skill lets an AI assistant do expert BPMN work: discover a process from raw material, write it as BPMN 2.0.2 XML,
 validate it, draw it with true BPMN notation, correct someone else's flawed diagram, and hand the model to other tools in the
 standard exchange format. `SKILL.md` is what the assistant reads; this README is for the people who install and use it.
+
+```mermaid
+flowchart LR
+    SRC["Raw Sources\nPDF · DOCX · PPTX · XLSX\nImages · Transcripts · Video"] --> ING["ingest.py\nEvidence Ledger\n(stated / observed / inferred / assumed)"]
+    ING --> MOD["Semantic BPMN 2.0.2 XML\nMandatory Pools & Lanes\nDescriptive / Analytic / Executable / Full"]
+    MOD --> NORM["normalize.py & validate_bpmn.py\nOfficial OMG XSD · ~70 Rules\nBounded Soundness (20k states)"]
+    NORM --> DRAW["layout.py & draw.py\nPNG / SVG (embedded model)\nBPMN + Complete DI XML"]
+```
 
 **What the skill claims, exactly.** A model it ships is *validated against the official OMG BPMN 2.0 XSD and the specification's
 structural rules*, optionally *soundness-checked* (deadlock and lack of synchronisation), and drawn with the specification's notation.
@@ -270,10 +280,10 @@ Suggested next steps for the stubs: a `hierarchy.json` cache per framework versi
 
 ## 9. Provenance and licensing
 
-* The BPMN 2.0 schemas in `assets/xsd/` are the OMG machine-consumable files, copied from the Camunda `camunda-bpmn-model` mirror (omg.org was not reachable at build time), cross-checked against the schema fragments in the specification and compiled with lxml. They remain subject to OMG's terms. To refresh from the source, download the five files from the OMG BPMN 2.0 schema location and overwrite (see `assets/xsd/README.md`).
+* **Copyright © 2026 Gary Wallage. All Rights Reserved.** All skill definitions, scripts, layout engine, validators, templates, adapters, and reference notes in this repository are **proprietary** and **not open-source or freeware**. Publication on GitHub is for viewing and evaluation only; any operational, commercial, organisational, or derivative use requires an express written licence from **Gary Wallage**. See [`LICENSE`](LICENSE) for full terms.
+* The BPMN 2.0 schemas in `assets/xsd/` are the OMG machine-consumable files, cross-checked against the schema fragments in the specification and compiled with `lxml`. They remain subject to OMG's applicable terms (see `assets/xsd/README.md`).
 * The reference notes are original paraphrases with clause citations, not copies of the specification or of "BPMN 2.0 by Example".
-* **No licence has been chosen for this skill's own code and notes.** Decide one (and add a `LICENSE` file and the `license` front-matter field) before sharing it outside your organisation.
-* Layout, rules and checks are the skill's own implementation; they are not endorsed by OMG.
+* Layout, rules and checks are the author's own implementation; BPMN™ and OMG® are trademarks of Object Management Group, Inc. Not endorsed by OMG.
 
 ## 10. Changes in 1.1
 
