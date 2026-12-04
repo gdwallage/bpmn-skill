@@ -1,0 +1,366 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="D3" name="Hiring" targetNamespace="http://example.com/hiring" exporter="Claude BPMN skill" exporterVersion="1.0">
+  <message id="M_Offer" name="Offer letter"/>
+  <message id="M_Resp" name="Candidate response"/>
+  <collaboration id="Col" name="Hiring process">
+    <participant id="P_Acme" name="Acme Ltd" processRef="Proc_Hire"/>
+    <participant id="P_Cand" name="Candidate"/>
+    <messageFlow id="MF1" name="Offer letter" sourceRef="SP_Offer" targetRef="P_Cand" messageRef="M_Offer"/>
+    <messageFlow id="MF2" name="Candidate response" sourceRef="P_Cand" targetRef="SP_Offer" messageRef="M_Resp"/>
+  </collaboration>
+  <process id="Proc_Hire" name="Hire a candidate">
+    <laneSet id="LS">
+      <lane id="L_R" name="Recruiter">
+        <flowNodeRef>S</flowNodeRef>
+        <flowNodeRef>SP_Src</flowNodeRef>
+        <flowNodeRef>SP_Scr</flowNodeRef>
+      </lane>
+      <lane id="L_H" name="Hiring manager">
+        <flowNodeRef>SP_Int</flowNodeRef>
+      </lane>
+      <lane id="L_HR" name="HR">
+        <flowNodeRef>SP_Offer</flowNodeRef>
+        <flowNodeRef>E</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="S" name="Vacancy approved"/>
+    <subProcess id="SP_Src" name="Sourcing">
+      <laneSet id="LSs">
+        <lane id="Ls1" name="Recruiter">
+          <flowNodeRef>s0</flowNodeRef>
+          <flowNodeRef>s1</flowNodeRef>
+          <flowNodeRef>s2</flowNodeRef>
+          <flowNodeRef>s3</flowNodeRef>
+        </lane>
+      </laneSet>
+      <startEvent id="s0" name="Sourcing starts"/>
+      <task id="s1" name="Post the role"/>
+      <task id="s2" name="Source candidates"/>
+      <endEvent id="s3" name="Candidates sourced"/>
+      <sequenceFlow id="sf1" sourceRef="s0" targetRef="s1"/>
+      <sequenceFlow id="sf2" sourceRef="s1" targetRef="s2"/>
+      <sequenceFlow id="sf3" sourceRef="s2" targetRef="s3"/>
+    </subProcess>
+    <subProcess id="SP_Scr" name="Screening">
+      <laneSet id="LSc">
+        <lane id="Lc1" name="Recruiter">
+          <flowNodeRef>c0</flowNodeRef>
+          <flowNodeRef>c1</flowNodeRef>
+        </lane>
+        <lane id="Lc2" name="Hiring manager">
+          <flowNodeRef>c2</flowNodeRef>
+          <flowNodeRef>c3</flowNodeRef>
+        </lane>
+      </laneSet>
+      <startEvent id="c0" name="Screening starts"/>
+      <task id="c1" name="Screen CVs"/>
+      <task id="c2" name="Shortlist candidates"/>
+      <endEvent id="c3" name="Shortlist agreed"/>
+      <sequenceFlow id="cf1" sourceRef="c0" targetRef="c1"/>
+      <sequenceFlow id="cf2" sourceRef="c1" targetRef="c2"/>
+      <sequenceFlow id="cf3" sourceRef="c2" targetRef="c3"/>
+    </subProcess>
+    <subProcess id="SP_Int" name="Interviewing">
+      <laneSet id="LSi">
+        <lane id="Li1" name="Hiring manager">
+          <flowNodeRef>i0</flowNodeRef>
+          <flowNodeRef>i1</flowNodeRef>
+          <flowNodeRef>i3</flowNodeRef>
+        </lane>
+        <lane id="Li2" name="Panel">
+          <flowNodeRef>i2</flowNodeRef>
+        </lane>
+      </laneSet>
+      <startEvent id="i0" name="Interviewing starts"/>
+      <task id="i1" name="Run interviews"/>
+      <task id="i2" name="Score candidates"/>
+      <endEvent id="i3" name="Candidate selected"/>
+      <sequenceFlow id="if1" sourceRef="i0" targetRef="i1"/>
+      <sequenceFlow id="if2" sourceRef="i1" targetRef="i2"/>
+      <sequenceFlow id="if3" sourceRef="i2" targetRef="i3"/>
+    </subProcess>
+    <subProcess id="SP_Offer" name="Offer">
+      <laneSet id="LSo">
+        <lane id="Lo1" name="HR">
+          <flowNodeRef>o0</flowNodeRef>
+          <flowNodeRef>o1</flowNodeRef>
+          <flowNodeRef>o3</flowNodeRef>
+          <flowNodeRef>o4</flowNodeRef>
+        </lane>
+        <lane id="Lo2" name="Finance">
+          <flowNodeRef>o2</flowNodeRef>
+        </lane>
+      </laneSet>
+      <startEvent id="o0" name="Offer starts"/>
+      <task id="o1" name="Draft the offer"/>
+      <task id="o2" name="Approve the budget"/>
+      <task id="o3" name="Issue the offer"/>
+      <endEvent id="o4" name="Offer issued"/>
+      <sequenceFlow id="of1" sourceRef="o0" targetRef="o1"/>
+      <sequenceFlow id="of2" sourceRef="o1" targetRef="o2"/>
+      <sequenceFlow id="of3" sourceRef="o2" targetRef="o3"/>
+      <sequenceFlow id="of4" sourceRef="o3" targetRef="o4"/>
+    </subProcess>
+    <endEvent id="E" name="Candidate hired"/>
+    <sequenceFlow id="h1" sourceRef="S" targetRef="SP_Src"/>
+    <sequenceFlow id="h2" sourceRef="SP_Src" targetRef="SP_Scr"/>
+    <sequenceFlow id="h3" sourceRef="SP_Scr" targetRef="SP_Int"/>
+    <sequenceFlow id="h4" sourceRef="SP_Int" targetRef="SP_Offer"/>
+    <sequenceFlow id="h5" sourceRef="SP_Offer" targetRef="E"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1" name="Hiring process">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Col">
+      <bpmndi:BPMNShape id="P_Acme_di" bpmnElement="P_Acme" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="908" height="372"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_R_di" bpmnElement="L_R" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="878" height="124"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_H_di" bpmnElement="L_H" isHorizontal="true">
+        <dc:Bounds x="70" y="164" width="878" height="124"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_HR_di" bpmnElement="L_HR" isHorizontal="true">
+        <dc:Bounds x="70" y="288" width="878" height="124"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_di" bpmnElement="S">
+        <dc:Bounds x="128" y="84" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="100" y="124" width="92" height="13"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP_Src_di" bpmnElement="SP_Src" isExpanded="false">
+        <dc:Bounds x="228" y="62" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP_Scr_di" bpmnElement="SP_Scr" isExpanded="false">
+        <dc:Bounds x="392" y="62" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP_Int_di" bpmnElement="SP_Int" isExpanded="false">
+        <dc:Bounds x="556" y="186" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SP_Offer_di" bpmnElement="SP_Offer" isExpanded="false">
+        <dc:Bounds x="720" y="310" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_di" bpmnElement="E">
+        <dc:Bounds x="884" y="332" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="856" y="372" width="92" height="13"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Cand_di" bpmnElement="P_Cand" isHorizontal="true">
+        <dc:Bounds x="40" y="468" width="908" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="h1_di" bpmnElement="h1">
+        <di:waypoint x="164" y="102"/>
+        <di:waypoint x="228" y="102"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="h2_di" bpmnElement="h2">
+        <di:waypoint x="328" y="102"/>
+        <di:waypoint x="392" y="102"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="h3_di" bpmnElement="h3">
+        <di:waypoint x="492" y="102"/>
+        <di:waypoint x="524" y="102"/>
+        <di:waypoint x="524" y="226"/>
+        <di:waypoint x="556" y="226"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="h4_di" bpmnElement="h4">
+        <di:waypoint x="656" y="226"/>
+        <di:waypoint x="688" y="226"/>
+        <di:waypoint x="688" y="350"/>
+        <di:waypoint x="720" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="h5_di" bpmnElement="h5">
+        <di:waypoint x="820" y="350"/>
+        <di:waypoint x="884" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF1_di" bpmnElement="MF1">
+        <di:waypoint x="761" y="390"/>
+        <di:waypoint x="761" y="468"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="701" y="422" width="54" height="13"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF2_di" bpmnElement="MF2">
+        <di:waypoint x="779" y="468"/>
+        <di:waypoint x="779" y="390"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="785" y="422" width="101" height="13"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_2" name="Sourcing">
+    <bpmndi:BPMNPlane id="BPMNPlane_2" bpmnElement="SP_Src">
+      <bpmndi:BPMNShape id="Ls1_di" bpmnElement="Ls1" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="550" height="132.40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s0_di" bpmnElement="s0">
+        <dc:Bounds x="98" y="84" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="70" y="124" width="92" height="13"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s1_di" bpmnElement="s1">
+        <dc:Bounds x="198" y="62" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s2_di" bpmnElement="s2">
+        <dc:Bounds x="362" y="62" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s3_di" bpmnElement="s3">
+        <dc:Bounds x="526" y="84" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="498" y="124" width="92" height="26"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="sf1_di" bpmnElement="sf1">
+        <di:waypoint x="134" y="102"/>
+        <di:waypoint x="198" y="102"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf2_di" bpmnElement="sf2">
+        <di:waypoint x="298" y="102"/>
+        <di:waypoint x="362" y="102"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf3_di" bpmnElement="sf3">
+        <di:waypoint x="462" y="102"/>
+        <di:waypoint x="526" y="102"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_3" name="Screening">
+    <bpmndi:BPMNPlane id="BPMNPlane_3" bpmnElement="SP_Scr">
+      <bpmndi:BPMNShape id="Lc1_di" bpmnElement="Lc1" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="550" height="124"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lc2_di" bpmnElement="Lc2" isHorizontal="true">
+        <dc:Bounds x="40" y="164" width="550" height="124"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c0_di" bpmnElement="c0">
+        <dc:Bounds x="98" y="84" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="70" y="124" width="92" height="13"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c1_di" bpmnElement="c1">
+        <dc:Bounds x="198" y="62" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c2_di" bpmnElement="c2">
+        <dc:Bounds x="362" y="186" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c3_di" bpmnElement="c3">
+        <dc:Bounds x="526" y="208" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="498" y="248" width="92" height="13"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="cf1_di" bpmnElement="cf1">
+        <di:waypoint x="134" y="102"/>
+        <di:waypoint x="198" y="102"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="cf2_di" bpmnElement="cf2">
+        <di:waypoint x="298" y="102"/>
+        <di:waypoint x="330" y="102"/>
+        <di:waypoint x="330" y="226"/>
+        <di:waypoint x="362" y="226"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="cf3_di" bpmnElement="cf3">
+        <di:waypoint x="462" y="226"/>
+        <di:waypoint x="526" y="226"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_4" name="Interviewing">
+    <bpmndi:BPMNPlane id="BPMNPlane_4" bpmnElement="SP_Int">
+      <bpmndi:BPMNShape id="Li1_di" bpmnElement="Li1" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="550" height="132.40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Li2_di" bpmnElement="Li2" isHorizontal="true">
+        <dc:Bounds x="40" y="172.40" width="550" height="124"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i0_di" bpmnElement="i0">
+        <dc:Bounds x="98" y="84" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="70" y="124" width="92" height="13"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i1_di" bpmnElement="i1">
+        <dc:Bounds x="198" y="62" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i2_di" bpmnElement="i2">
+        <dc:Bounds x="362" y="194.40" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i3_di" bpmnElement="i3">
+        <dc:Bounds x="526" y="84" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="498" y="124" width="92" height="26"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="if1_di" bpmnElement="if1">
+        <di:waypoint x="134" y="102"/>
+        <di:waypoint x="198" y="102"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="if2_di" bpmnElement="if2">
+        <di:waypoint x="298" y="102"/>
+        <di:waypoint x="330" y="102"/>
+        <di:waypoint x="330" y="234"/>
+        <di:waypoint x="362" y="234"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="if3_di" bpmnElement="if3">
+        <di:waypoint x="462" y="234"/>
+        <di:waypoint x="494" y="234"/>
+        <di:waypoint x="494" y="102"/>
+        <di:waypoint x="526" y="102"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_5" name="Offer">
+    <bpmndi:BPMNPlane id="BPMNPlane_5" bpmnElement="SP_Offer">
+      <bpmndi:BPMNShape id="Lo1_di" bpmnElement="Lo1" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="714" height="124"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lo2_di" bpmnElement="Lo2" isHorizontal="true">
+        <dc:Bounds x="40" y="164" width="714" height="124"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o0_di" bpmnElement="o0">
+        <dc:Bounds x="98" y="84" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="70" y="124" width="92" height="13"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o1_di" bpmnElement="o1">
+        <dc:Bounds x="198" y="62" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o2_di" bpmnElement="o2">
+        <dc:Bounds x="362" y="186" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o3_di" bpmnElement="o3">
+        <dc:Bounds x="526" y="62" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o4_di" bpmnElement="o4">
+        <dc:Bounds x="690" y="84" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="662" y="124" width="92" height="13"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="of1_di" bpmnElement="of1">
+        <di:waypoint x="134" y="102"/>
+        <di:waypoint x="198" y="102"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="of2_di" bpmnElement="of2">
+        <di:waypoint x="298" y="102"/>
+        <di:waypoint x="330" y="102"/>
+        <di:waypoint x="330" y="226"/>
+        <di:waypoint x="362" y="226"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="of3_di" bpmnElement="of3">
+        <di:waypoint x="462" y="226"/>
+        <di:waypoint x="494" y="226"/>
+        <di:waypoint x="494" y="102"/>
+        <di:waypoint x="526" y="102"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="of4_di" bpmnElement="of4">
+        <di:waypoint x="626" y="102"/>
+        <di:waypoint x="690" y="102"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

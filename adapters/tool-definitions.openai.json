@@ -1,0 +1,224 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "bpmn_doctor",
+      "description": "Check the environment (dependencies, XSDs, renderer) and run a self-test. Call once per session.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "bpmn_validate",
+      "description": "Validate BPMN against the official OMG XSD and the skill's spec-derived structural rules; optionally run the soundness (deadlock) analysis. Returns issues with rule codes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Path to a .bpmn file (relative paths resolve against the working directory)."
+          },
+          "model_xml": {
+            "type": "string",
+            "description": "BPMN 2.0 XML text, as an alternative to `file` for hosts without file access."
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "descriptive",
+              "analytic",
+              "executable",
+              "full"
+            ]
+          },
+          "soundness": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "bpmn_render",
+      "description": "Normalise, validate, lay out and draw a BPMN model. Writes <out>.png/.svg/.bpmn (+ one image per drill-down). Errors block output.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Path to a .bpmn file (relative paths resolve against the working directory)."
+          },
+          "model_xml": {
+            "type": "string",
+            "description": "BPMN 2.0 XML text, as an alternative to `file` for hosts without file access."
+          },
+          "out": {
+            "type": "string",
+            "description": "Output base path without extension."
+          },
+          "formats": {
+            "type": "string",
+            "description": "Comma list from png,svg,bpmn (default png,svg,bpmn)."
+          },
+          "subprocess": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "expanded",
+              "collapsed"
+            ]
+          },
+          "pool_name": {
+            "type": "string",
+            "description": "Organisation/team/system that owns the process; names auto-created pools."
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "descriptive",
+              "analytic",
+              "executable",
+              "full"
+            ]
+          },
+          "soundness": {
+            "type": "boolean"
+          },
+          "scale": {
+            "type": "number"
+          },
+          "overlay": {
+            "type": "string",
+            "description": "Path to an overlay JSON (colour and badges only)."
+          },
+          "hints": {
+            "type": "string",
+            "description": "Path to a layout hints JSON."
+          },
+          "relayout": {
+            "type": "boolean"
+          },
+          "inline": {
+            "type": "boolean",
+            "description": "Return .bpmn and .svg text (and PNGs as base64) in the result."
+          }
+        },
+        "required": [
+          "out"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "bpmn_normalize",
+      "description": "Apply deterministic schema-order and id repairs to a BPMN file and write the result.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Path to a .bpmn file (relative paths resolve against the working directory)."
+          },
+          "model_xml": {
+            "type": "string",
+            "description": "BPMN 2.0 XML text, as an alternative to `file` for hosts without file access."
+          },
+          "out": {
+            "type": "string",
+            "description": "Output .bpmn path."
+          },
+          "inline": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "out"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "bpmn_info",
+      "description": "Print the structure, hierarchy outline, element counts and minimum conformance level of a BPMN model.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Path to a .bpmn file (relative paths resolve against the working directory)."
+          },
+          "model_xml": {
+            "type": "string",
+            "description": "BPMN 2.0 XML text, as an alternative to `file` for hosts without file access."
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "bpmn_extract",
+      "description": "Recover the BPMN model embedded in a PNG/SVG produced by this skill.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "out": {
+            "type": "string",
+            "description": "Output .bpmn path."
+          }
+        },
+        "required": [
+          "file",
+          "out"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "bpmn_ingest",
+      "description": "Convert source material (PDF, DOCX, PPTX, XLSX/CSV, HTML, SRT/VTT, images, video) into text and image tiles for process discovery. Audio without a transcript is reported, never guessed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "out": {
+            "type": "string",
+            "description": "Output directory."
+          },
+          "frames_every": {
+            "type": "integer",
+            "description": "Seconds between video frames (default 20)."
+          }
+        },
+        "required": [
+          "sources",
+          "out"
+        ]
+      }
+    }
+  }
+]

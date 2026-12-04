@@ -1,0 +1,10 @@
+# Required
+lxml>=4.9
+
+# Recommended (PNG output, exact label sizing, model embedded in PNG metadata)
+pillow>=9.0
+cairosvg>=2.5        # or install rsvg-convert (librsvg) or Inkscape instead; SVG and .bpmn work without any of these
+
+# Optional (source ingestion)
+openpyxl>=3.0        # XLSX sources
+# System tools, not pip: poppler-utils (pdftotext), tesseract-ocr (OCR), ffmpeg (video frames and subtitles)
